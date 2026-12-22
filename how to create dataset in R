@@ -1,0 +1,15 @@
+library(tidyverse)
+hanu<-tribble(
+  ~Name,~sex,~age,~height,~weight,
+  "alfred","F",14,69,112.5,
+  "alice","F",24,34,89,
+  "barbara","M",24,34,56,
+)
+
+class2<-tibble(
+  name=c("Hanu","rajitha","Sneha"),
+  age=c(23,32,34),
+  sex=c("F","M","F"),
+  Height=c(34.5,55,77),
+  Weight=c(45,26,66),
+)
