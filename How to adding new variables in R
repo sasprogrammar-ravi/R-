@@ -1,0 +1,35 @@
+library(tidyverse)
+dm <- tribble(
+  ~usubjid,~age,
+  1001,35,
+  1002,64,
+  1003,19,
+)
+
+dm01 <- dm %>% 
+  mutate(
+    agemon=age*12,
+    group=1,
+  )
+
+dm02 <- dm %>% 
+  transmute(
+    agemon=age*12,
+    group=1,
+  )
+dm01aa <- transmute(dm,agemon=12,group=1)
+
+dm05 <- dm %>% 
+  mutate(
+    agegr1=case_when(age < 20 ~"< 20 years",
+                     between(age,20,59) ~"20 ~ < 60 years",
+                     age >=60 ~ ">= 60 years")
+  )
+
+class01 <- class %>% 
+  rename_all(tolower) %>% 
+  mutate(
+    agegrp=case_when(age <= 12 ~ "Pre Teen",
+                     age <= 14 ~ "Teen",
+                     .default="NA")
+  )
